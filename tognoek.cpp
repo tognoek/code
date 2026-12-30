@@ -383,18 +383,24 @@ int er[9];
 void solve()
 {
     int n;
-    long long a;
-    long long p;
     cin >> n;
-    for (int i = 0; i < n; i++) {
-        cin >> a;
-        p = sqrt(a);
-        if (isPrime_Miller_Rabin(p) && p * p == a) {
-            cout << "YES" << "\n";
-        } else {
-            cout << "NO" << "\n";
+    vector<int> a(n+5, 0);
+    for (int e = 0; e < 2; e ++) {
+        int p;
+        cin >> p;
+        for (int i = 0; i < p; i++) {
+            int x;
+            cin >> x;
+            a[x] = 1;
         }
     }
+    for (int i = 1; i <= n; i++) {
+        if (a[i] == 0) {
+            cout << "Oh, my keyboard!" << endl;
+            return;
+        }
+    }
+    cout << "I become the guy." << endl;
 }
 
 // tognoek
@@ -422,12 +428,7 @@ int main()
     cout.tie(0);
 
     // tognoek
-    int c;
-    c = 1;
-    while (c--)
-    {
-        solve();
-    }
+    solve();
     // tognoek
     return 0;
 }
